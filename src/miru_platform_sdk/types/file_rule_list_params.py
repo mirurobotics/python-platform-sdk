@@ -15,11 +15,7 @@ class FileRuleListParams(TypedDict, total=False):
     """The file rule IDs to filter by."""
 
     bucket: SequenceNotStr[str]
-    """The upload bucket names to filter by.
-
-    A retention-only file rule, which has no `upload` block, never matches this
-    filter.
-    """
+    """Upload bucket names to filter by."""
 
     expand: List[Literal["total_count"]]
     """Fields to expand on each file rule in the list."""
@@ -40,15 +36,7 @@ class FileRuleListParams(TypedDict, total=False):
     """Sort order for the file rule results."""
 
     upload_collection_id: SequenceNotStr[str]
-    """The upload collection IDs to filter by.
-
-    A retention-only file rule, which has no `upload` block, never matches this
-    filter.
-    """
+    """Upload collection IDs to filter by."""
 
     upload_collection_slug: SequenceNotStr[str]
-    """The upload collection slugs to filter by.
-
-    A retention-only file rule, which has no `upload` block, never matches this
-    filter.
-    """
+    """Upload collection slugs to filter by."""

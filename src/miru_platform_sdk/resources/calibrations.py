@@ -122,8 +122,7 @@ class CalibrationsResource(SyncAPIResource):
           offset: The offset of the items to return. An offset of 10 with a limit of 10 returns
               items 11-20.
 
-          order_by: Sort order for the calibration results. Defaults to `created_at` descending,
-              with ties broken by `id`.
+          order_by: Sort order for the calibration results. Ties are broken by `id`.
 
           report_id: The report IDs to filter by.
 
@@ -261,8 +260,7 @@ class AsyncCalibrationsResource(AsyncAPIResource):
           offset: The offset of the items to return. An offset of 10 with a limit of 10 returns
               items 11-20.
 
-          order_by: Sort order for the calibration results. Defaults to `created_at` descending,
-              with ties broken by `id`.
+          order_by: Sort order for the calibration results. Ties are broken by `id`.
 
           report_id: The report IDs to filter by.
 

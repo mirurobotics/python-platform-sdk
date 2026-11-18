@@ -38,27 +38,12 @@ class ConfigSchema(BaseModel):
 
     instance_format: Literal["json", "yaml", "jsonc", "xml", "csv", "text"]
     """
-    The serialization format of stored content, such as a config instance or a
-    calibration. A config instance is written to the device filesystem in this
-    format.
-
-    - `json`: standard JSON.
-    - `yaml`: YAML 1.2.
-    - `jsonc`: JSON with comments (JSON plus `//` and `/* */` comment syntax).
-    - `xml`: XML.
-    - `csv`: comma-separated values (RFC 4180).
-    - `text`: plain, unstructured text with no specific format.
+    Serialization format of stored content, such as a config instance or
+    calibration.
     """
 
     instance_slots: List[InstanceSlot]
-    """The file system destinations this config schema writes to.
-
-    Every config schema has at least one slot. Slots share the schema's validation
-    and differ only in where the file is written; a file needing different
-    validation is a different config type, not a slot. Slot keys and filepaths must
-    each be unique within the schema, and slot filepaths must be unique across every
-    config schema in a release.
-    """
+    """Where this config schema's instances are written."""
 
     language: SchemaLanguage
 
@@ -66,23 +51,15 @@ class ConfigSchema(BaseModel):
     """The object type, which is always `config_schema`."""
 
     os: Literal["linux", "windows"]
-    """An operating system family, from the agent's build-time OS vocabulary.
-
-    Shared across resources (devices, config schemas, file rules, releases). This is
-    the machine-readable OS kind, distinct from a human-readable version string.
-
-    - `linux`
-    - `windows`
-    """
+    """An operating system family: `linux` or `windows`."""
 
     updated_at: datetime
     """Timestamp of when the config schema was last updated."""
 
     config_schema_git_commits: Optional[ConfigSchemaGitCommitList] = None
-    """
-    The git commits the config schema was registered from, with the schema's file
-    paths at each commit. Expand using `expand=config_schema_git_commits` in the
-    query string.
+    """Git commits the config schema was registered from.
+
+    Expand using `expand=config_schema_git_commits` in the query string.
     """
 
     config_type: Optional[ConfigType] = None

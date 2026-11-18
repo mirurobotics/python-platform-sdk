@@ -20,8 +20,7 @@ class ConfigInstanceCreateParams(TypedDict, total=False):
     """Fields to expand on the config instance resource."""
 
     slot_key: str
-    """The slot of the config schema this instance is bound to.
+    """Key of the config schema slot to bind this instance to.
 
-    Optional when the schema has exactly one slot. Must match the `key` of one of
-    the slots declared by the config schema.
+    Optional when the schema has exactly one slot.
     """

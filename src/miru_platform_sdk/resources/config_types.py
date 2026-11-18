@@ -208,9 +208,7 @@ class ConfigTypesResource(SyncAPIResource):
         Args:
           id: The config type IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              config types, `false` returns only non-archived config types, and `true` returns
-              only archived config types.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each config type in the list.
 
@@ -439,9 +437,7 @@ class AsyncConfigTypesResource(AsyncAPIResource):
         Args:
           id: The config type IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              config types, `false` returns only non-archived config types, and `true` returns
-              only archived config types.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each config type in the list.
 

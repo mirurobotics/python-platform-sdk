@@ -15,12 +15,7 @@ class UploadCollectionListParams(TypedDict, total=False):
     """The upload collection IDs to filter by."""
 
     archived: Literal["false", "true", "any"]
-    """Filter by archived state.
-
-    `any` (default) returns archived and non-archived upload collections, `false`
-    returns only non-archived upload collections, and `true` returns only archived
-    upload collections.
-    """
+    """Filter by archived state."""
 
     expand: List[Literal["total_count", "created_by", "archived_by"]]
     """Fields to expand on each upload collection in the list."""

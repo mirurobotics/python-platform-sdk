@@ -120,8 +120,7 @@ class UsersResource(SyncAPIResource):
           offset: The offset of the items to return. An offset of 10 with a limit of 10 returns
               items 11-20.
 
-          order_by: Sort order for the user results. Defaults to first name, then last name,
-              ascending.
+          order_by: Sort order for the user results.
 
           extra_headers: Send extra headers
 
@@ -248,8 +247,7 @@ class AsyncUsersResource(AsyncAPIResource):
           offset: The offset of the items to return. An offset of 10 with a limit of 10 returns
               items 11-20.
 
-          order_by: Sort order for the user results. Defaults to first name, then last name,
-              ascending.
+          order_by: Sort order for the user results.
 
           extra_headers: Send extra headers
 

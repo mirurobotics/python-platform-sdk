@@ -17,11 +17,7 @@ class Destination(BaseModel):
     """ID of the registered bucket the file was uploaded to."""
 
     bucket_name: str
-    """Physical name of the bucket in the object store.
-
-    This is the bucket parameter the device passes to the native cloud SDK (not the
-    Miru `bucket_id`).
-    """
+    """Name of the bucket in the object store, as passed to the cloud SDK."""
 
     object_key: str
     """The object path the file was written to in the destination bucket."""
@@ -46,14 +42,7 @@ class Source(BaseModel):
     """
 
     mtime: datetime
-    """The file's last-modified time (mtime) on the device, i.e.
-
-    roughly when writing finished. In a create-upload request the agent sends it
-    with the device's local UTC offset at that instant (e.g.
-    `2021-01-01T00:00:00-05:00`), which a rule with `upload.timezone: device`
-    renders its path's time variables in; older agents send UTC. Responses return it
-    in UTC.
-    """
+    """The file's last-modified time on the device. Responses return it in UTC."""
 
 
 class Upload(BaseModel):
@@ -61,10 +50,7 @@ class Upload(BaseModel):
     """ID of the upload."""
 
     bundle_id: Optional[str] = None
-    """ID of the bundle this upload belongs to.
-
-    Null when the producing file rule does not bundle.
-    """
+    """ID of the bundle this upload belongs to."""
 
     created_at: datetime
     """Timestamp of when the upload was created."""
@@ -102,11 +88,10 @@ class Upload(BaseModel):
     """Source-side details of the file on the device that produced an upload."""
 
     status: UploadStatus
-    """The lifecycle status of an upload in the ledger.
+    """Status of an upload.
 
-    - `pending`: a presigned URL has been minted but the device has not yet
-      confirmed a durable write.
-    - `uploaded`: the device confirmed a durable write to the bucket.
+    - `pending`: not yet confirmed.
+    - `uploaded`: confirmed written to the bucket.
     """
 
     updated_at: datetime
@@ -119,7 +104,4 @@ class Upload(BaseModel):
     """The name of the upload collection the producing file rule uploads to."""
 
     uploaded_at: Optional[datetime] = None
-    """Timestamp of when the upload was durably confirmed.
-
-    Null until the upload completes.
-    """
+    """Timestamp of when the upload was durably confirmed."""

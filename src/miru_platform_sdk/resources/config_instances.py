@@ -81,9 +81,8 @@ class ConfigInstancesResource(SyncAPIResource):
 
           expand: Fields to expand on the config instance resource.
 
-          slot_key: The slot of the config schema this instance is bound to. Optional when the
-              schema has exactly one slot. Must match the `key` of one of the slots declared
-              by the config schema.
+          slot_key: Key of the config schema slot to bind this instance to. Optional when the schema
+              has exactly one slot.
 
           extra_headers: Send extra headers
 
@@ -241,8 +240,7 @@ class ConfigInstancesResource(SyncAPIResource):
         Download the content of a config instance.
 
         Args:
-          disposition: Controls the Content-Disposition behavior. Use `inline` to display in browser or
-              `attachment` to trigger a file download.
+          disposition: Whether to display the file in the browser or download it.
 
           extra_headers: Send extra headers
 
@@ -312,9 +310,8 @@ class AsyncConfigInstancesResource(AsyncAPIResource):
 
           expand: Fields to expand on the config instance resource.
 
-          slot_key: The slot of the config schema this instance is bound to. Optional when the
-              schema has exactly one slot. Must match the `key` of one of the slots declared
-              by the config schema.
+          slot_key: Key of the config schema slot to bind this instance to. Optional when the schema
+              has exactly one slot.
 
           extra_headers: Send extra headers
 
@@ -476,8 +473,7 @@ class AsyncConfigInstancesResource(AsyncAPIResource):
         Download the content of a config instance.
 
         Args:
-          disposition: Controls the Content-Disposition behavior. Use `inline` to display in browser or
-              `attachment` to trigger a file download.
+          disposition: Whether to display the file in the browser or download it.
 
           extra_headers: Send extra headers
 

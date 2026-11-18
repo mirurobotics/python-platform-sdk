@@ -13,7 +13,4 @@ class DevicePingResponse(BaseModel):
     """The result of the ping operation."""
 
     round_trip_nanos: Optional[int] = None
-    """
-    The round trip time in nanoseconds to send the ping to the device and receive
-    the response. Only present when `code` is `success`.
-    """
+    """Round-trip time of the ping in nanoseconds."""

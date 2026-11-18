@@ -41,7 +41,4 @@ class UserListParams(TypedDict, total=False):
             "last_name:desc",
         ]
     ]
-    """Sort order for the user results.
-
-    Defaults to first name, then last name, ascending.
-    """
+    """Sort order for the user results."""

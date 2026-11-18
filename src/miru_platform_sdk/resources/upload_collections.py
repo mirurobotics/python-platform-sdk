@@ -125,9 +125,7 @@ class UploadCollectionsResource(SyncAPIResource):
         Args:
           id: The upload collection IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              upload collections, `false` returns only non-archived upload collections, and
-              `true` returns only archived upload collections.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each upload collection in the list.
 
@@ -276,9 +274,7 @@ class AsyncUploadCollectionsResource(AsyncAPIResource):
         Args:
           id: The upload collection IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              upload collections, `false` returns only non-archived upload collections, and
-              `true` returns only archived upload collections.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each upload collection in the list.
 

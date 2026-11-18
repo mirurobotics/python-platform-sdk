@@ -9,7 +9,4 @@ __all__ = ["ConfigInstanceDownloadParams"]
 
 class ConfigInstanceDownloadParams(TypedDict, total=False):
     disposition: Literal["inline", "attachment"]
-    """Controls the Content-Disposition behavior.
-
-    Use `inline` to display in browser or `attachment` to trigger a file download.
-    """
+    """Whether to display the file in the browser or download it."""

@@ -16,17 +16,10 @@ class Release(BaseModel):
     """ID of the release."""
 
     archived_at: Optional[datetime] = None
-    """Timestamp of when the release was archived.
-
-    Null if the release is not archived.
-    """
+    """Timestamp of when the release was archived."""
 
     archived_by_id: Optional[str] = None
-    """ID of the principal who archived the release.
-
-    Null if the release is not archived or was archived before this field was
-    recorded.
-    """
+    """ID of the principal who archived the release."""
 
     created_at: datetime
     """Timestamp of when the release was created."""
@@ -44,14 +37,7 @@ class Release(BaseModel):
     """The object type, which is always `release`."""
 
     os: Literal["linux", "windows"]
-    """An operating system family, from the agent's build-time OS vocabulary.
-
-    Shared across resources (devices, config schemas, file rules, releases). This is
-    the machine-readable OS kind, distinct from a human-readable version string.
-
-    - `linux`
-    - `windows`
-    """
+    """An operating system family: `linux` or `windows`."""
 
     updated_at: datetime
     """Timestamp of when the release was last updated."""
@@ -62,8 +48,7 @@ class Release(BaseModel):
     archived_by: Optional[Principal] = None
     """The principal who archived the release.
 
-    Null if `archived_by_id` is null. Expand using `expand=archived_by` in the query
-    string.
+    Expand using `expand=archived_by` in the query string.
     """
 
     config_schemas: Optional[List[ConfigSchema]] = None

@@ -105,8 +105,7 @@ class APIKeysResource(SyncAPIResource):
         Args:
           id: The API key IDs to filter by.
 
-          deleted: Filter by deleted state. `any` (default) returns deleted and active API keys,
-              `false` returns only active API keys, and `true` returns only deleted API keys.
+          deleted: Filter by deleted state.
 
           expand: Fields to expand on each API key in the list.
 
@@ -229,8 +228,7 @@ class AsyncAPIKeysResource(AsyncAPIResource):
         Args:
           id: The API key IDs to filter by.
 
-          deleted: Filter by deleted state. `any` (default) returns deleted and active API keys,
-              `false` returns only active API keys, and `true` returns only deleted API keys.
+          deleted: Filter by deleted state.
 
           expand: Fields to expand on each API key in the list.
 

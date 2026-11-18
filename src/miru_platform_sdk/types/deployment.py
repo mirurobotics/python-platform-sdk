@@ -19,31 +19,15 @@ class Deployment(BaseModel):
     """ID of the deployment."""
 
     activity_status: Literal["drifted", "staged", "queued", "deployed", "removing", "archived"]
-    """Last known activity state of the deployment.
-
-    `drifted` means the device's configurations have drifted since this deployment
-    was staged, and the deployment needs to be reviewed before it can be deployed.
-
-    `staged` means the deployment is ready to be deployed.
-
-    `queued` means the deployment's config instances are waiting to be received by
-    the device and will be deployed as soon as the device is online.
-
-    `deployed` means the deployment's config instances are currently available for
-    consumption on the device.
-
-    `removing` means the deployment's config instances are being removed from the
-    device.
-
-    `archived` means the deployment is available for historical reference but cannot
-    be deployed and is not active on the device.
+    """
+    Last known activity state of the deployment: `drifted`, `staged`, `queued`,
+    `deployed`, `removing` or `archived`.
     """
 
     archived_at: Optional[datetime] = None
-    """
-    Timestamp of the last time the device's agent confirmed that the deployment was
-    archived. Set by the agent. A watermark of the latest transition; it is not
-    cleared when the deployment later changes state.
+    """Timestamp of when the agent last confirmed the deployment was archived.
+
+    Not cleared on later transitions.
     """
 
     created_at: datetime
@@ -53,10 +37,9 @@ class Deployment(BaseModel):
     """ID of the principal who created the deployment."""
 
     deployed_at: Optional[datetime] = None
-    """
-    Timestamp of the last time the device's agent confirmed that the deployment was
-    deployed. Set by the agent. A watermark of the latest transition; it is not
-    cleared when the deployment later changes state.
+    """Timestamp of when the agent last confirmed the deployment was deployed.
+
+    Not cleared on later transitions.
     """
 
     description: str
@@ -66,78 +49,43 @@ class Deployment(BaseModel):
     """ID of the device."""
 
     error_status: Literal["none", "failed", "retrying"]
-    """Last known error state of the deployment.
-
-    `none` means there are no errors.
-
-    `retrying` means an error has been encountered and the agent is retrying to
-    reach the target status.
-
-    `failed` means a fatal error has been encountered; the deployment is archived
-    and, if deployed, removed from the device.
+    """
+    Last known error state of the deployment: `none`, `retrying` while the agent
+    retries, or `failed`.
     """
 
     object: Literal["deployment"]
     """The object type, which is always `deployment`."""
 
     parent_id: Optional[str] = None
-    """ID of the deployment that this deployment was patched from.
-
-    Null if this deployment has no parent.
-    """
+    """ID of the deployment that this deployment was patched from."""
 
     queued_at: Optional[datetime] = None
-    """Timestamp of when a principal last queued the deployment, i.e.
-
-    requested that it be deployed to its device. Device status reports do not change
-    it.
+    """
+    Timestamp of when a principal last queued the deployment to be deployed to its
+    device.
     """
 
     queued_by_id: Optional[str] = None
-    """ID of the principal who queued the deployment, i.e.
-
-    requested that it be deployed to its device. Recorded at the same moment as
-    `queued_at`. Null if the deployment was never queued or was queued before this
-    field was recorded.
-    """
+    """ID of the principal who queued the deployment."""
 
     release_id: str
     """ID of the release."""
 
     staged_at: Optional[datetime] = None
-    """Timestamp of when the deployment was staged.
-
-    Null when the deployment was created already queued (`queued_at` is not after
-    `created_at`); otherwise equal to `created_at`.
-    """
+    """Timestamp of when the deployment was staged."""
 
     staged_by_id: Optional[str] = None
-    """ID of the principal who staged the deployment.
-
-    Null when the deployment was created already queued; otherwise equal to
-    `created_by_id`.
-    """
+    """ID of the principal who staged the deployment."""
 
     status: Literal["drifted", "staged", "queued", "deployed", "removing", "archived", "failed", "retrying"]
     """
-    This status merges the 'activity_status' and 'error_status' fields, with error
-    states taking precedence over activity states when errors are present. For
-    example, if the activity status is 'deployed' but the error status is 'failed',
-    the status is 'failed'. However, if the error status is 'none' and the activity
-    status is 'deployed', the status is 'deployed'.
+    Combined deployment status: the error status when there is an error, otherwise
+    the activity status.
     """
 
     target_status: Literal["staged", "deployed", "archived"]
-    """Desired state of the deployment.
-
-    `staged` means the deployment is ready to be deployed.
-
-    `deployed` means all config instances in the deployment are available for
-    consumption on the device.
-
-    `archived` means the deployment is available for historical reference but cannot
-    be deployed and is not active on the device.
-    """
+    """Desired state of the deployment: `staged`, `deployed` or `archived`."""
 
     updated_at: datetime
     """Timestamp of when the deployment was last updated."""
@@ -157,17 +105,15 @@ class Deployment(BaseModel):
     """Expand the device using `expand=device` in the query string."""
 
     parent: Optional["Deployment"] = None
-    """The parent deployment that this deployment was patched from.
+    """The deployment this one was patched from.
 
-    Null if this deployment has no parent. Expand the parent using `expand=parent`
-    in the query string.
+    Expand using `expand=parent` in the query string.
     """
 
     queued_by: Optional[Principal] = None
     """The principal who queued the deployment.
 
-    Null if `queued_by_id` is null. Expand using `expand=queued_by` in the query
-    string.
+    Expand using `expand=queued_by` in the query string.
     """
 
     release: Optional[Release] = None
@@ -176,8 +122,7 @@ class Deployment(BaseModel):
     staged_by: Optional[Principal] = None
     """The principal who staged the deployment.
 
-    Null if `staged_by_id` is null. Expand using `expand=staged_by` in the query
-    string.
+    Expand using `expand=staged_by` in the query string.
     """
 
 

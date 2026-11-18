@@ -31,8 +31,7 @@ class PaginatedList(BaseModel):
     """
 
     total_count: Optional[int] = None
-    """The total number of items in the list.
+    """Total number of items in the list.
 
-    By default the total count is not returned. The total count must be expanded
-    (using expand=total_count) to get the total number of items in the list.
+    Only returned when expanded with `expand=total_count`.
     """

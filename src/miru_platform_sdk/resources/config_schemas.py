@@ -74,8 +74,7 @@ class ConfigSchemasResource(SyncAPIResource):
         Create a new config schema.
 
         Args:
-          config_type_ref: A reference to a config type. At least one of `id` or `slug` must be provided.
-              When both are provided, `id` takes precedence and `slug` is ignored.
+          config_type_ref: A reference to a config type by `id` or `slug`. `id` wins when both are set.
 
           documents: The schema document files.
 
@@ -83,24 +82,10 @@ class ConfigSchemasResource(SyncAPIResource):
 
           git_commit: The git commit to link to this config schema.
 
-          instance_format: The serialization format of stored content, such as a config instance or a
-              calibration. A config instance is written to the device filesystem in this
-              format.
+          instance_format: Serialization format of stored content, such as a config instance or
+              calibration.
 
-              - `json`: standard JSON.
-              - `yaml`: YAML 1.2.
-              - `jsonc`: JSON with comments (JSON plus `//` and `/* */` comment syntax).
-              - `xml`: XML.
-              - `csv`: comma-separated values (RFC 4180).
-              - `text`: plain, unstructured text with no specific format.
-
-          instance_slots: The file system destinations this config schema writes to. Slot keys and
-              filepaths must each be unique within the schema, and slot filepaths must be
-              unique across every config schema in a release. Optional: when omitted, the
-              server creates a single required slot with key `default`, name `Default`, and a
-              filepath of `/srv/miru/configs/<config_type_slug>.<json|yaml>` derived from the
-              config type slug and the schema format. When provided, the array must contain at
-              least one slot.
+          instance_slots: Where this config schema's instances are written.
 
           extra_headers: Send extra headers
 
@@ -282,8 +267,7 @@ class AsyncConfigSchemasResource(AsyncAPIResource):
         Create a new config schema.
 
         Args:
-          config_type_ref: A reference to a config type. At least one of `id` or `slug` must be provided.
-              When both are provided, `id` takes precedence and `slug` is ignored.
+          config_type_ref: A reference to a config type by `id` or `slug`. `id` wins when both are set.
 
           documents: The schema document files.
 
@@ -291,24 +275,10 @@ class AsyncConfigSchemasResource(AsyncAPIResource):
 
           git_commit: The git commit to link to this config schema.
 
-          instance_format: The serialization format of stored content, such as a config instance or a
-              calibration. A config instance is written to the device filesystem in this
-              format.
+          instance_format: Serialization format of stored content, such as a config instance or
+              calibration.
 
-              - `json`: standard JSON.
-              - `yaml`: YAML 1.2.
-              - `jsonc`: JSON with comments (JSON plus `//` and `/* */` comment syntax).
-              - `xml`: XML.
-              - `csv`: comma-separated values (RFC 4180).
-              - `text`: plain, unstructured text with no specific format.
-
-          instance_slots: The file system destinations this config schema writes to. Slot keys and
-              filepaths must each be unique within the schema, and slot filepaths must be
-              unique across every config schema in a release. Optional: when omitted, the
-              server creates a single required slot with key `default`, name `Default`, and a
-              filepath of `/srv/miru/configs/<config_type_slug>.<json|yaml>` derived from the
-              config type slug and the schema format. When provided, the array must contain at
-              least one slot.
+          instance_slots: Where this config schema's instances are written.
 
           extra_headers: Send extra headers
 

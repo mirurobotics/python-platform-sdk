@@ -21,24 +21,13 @@ class Device(BaseModel):
     """The version of the agent the device is running."""
 
     arch: Optional[Literal["x86_64", "aarch64"]] = None
-    """A CPU architecture, from the agent's build-time architecture vocabulary.
-
-    Shared across resources (devices, config schemas, file rules). These are the
-    canonical wire values.
-
-    - `x86_64`
-    - `aarch64`
-    """
+    """A CPU architecture: `x86_64` or `aarch64`."""
 
     archived_at: Optional[datetime] = None
-    """Timestamp of when the device was archived. Null if the device is not archived."""
+    """Timestamp of when the device was archived."""
 
     archived_by_id: Optional[str] = None
-    """ID of the principal who archived the device.
-
-    Null if the device is not archived or was archived before this field was
-    recorded.
-    """
+    """ID of the principal who archived the device."""
 
     created_at: datetime
     """Timestamp of when the device was created."""
@@ -50,7 +39,7 @@ class Device(BaseModel):
     """A free-form description of the device."""
 
     group_id: Optional[str] = None
-    """ID of the group this device belongs to. Null if the device is unassigned."""
+    """ID of the group this device belongs to."""
 
     hostname: Optional[str] = None
     """The hostname of the device as reported by the agent."""
@@ -60,8 +49,8 @@ class Device(BaseModel):
 
     last_connected_at: Optional[datetime] = None
     """
-    Timestamp of when the device was last made an initial connection (this is not
-    the same as the last time the device was seen).
+    Timestamp of when the device last made an initial connection, not when it was
+    last seen.
     """
 
     last_disconnected_at: Optional[datetime] = None
@@ -77,35 +66,18 @@ class Device(BaseModel):
     """The object type, which is always `device`."""
 
     os: Optional[Literal["linux", "windows"]] = None
-    """An operating system family, from the agent's build-time OS vocabulary.
-
-    Shared across resources (devices, config schemas, file rules, releases). This is
-    the machine-readable OS kind, distinct from a human-readable version string.
-
-    - `linux`
-    - `windows`
-    """
+    """An operating system family: `linux` or `windows`."""
 
     os_version: Optional[str] = None
     """
-    The human-readable long operating system version string reported by the agent
-    (for example `Ubuntu 22.04` or `Windows 11 Pro`). Distinct from the
-    machine-readable `os` family.
+    Human-readable OS version reported by the agent, such as `Ubuntu 22.04` or
+    `Windows 11 Pro`.
     """
 
     status: Literal["inactive", "activating", "online", "offline", "archived"]
-    """The status of the device.
+    """Status of the device.
 
-    - Inactive: The miru agent has not yet been installed / authenticated
-    - Activating: The miru agent is currently being installed / authenticated
-      (should only last for a few seconds)
-    - Online: The miru agent has successfully pinged the server within the last 60
-      seconds.
-    - Offline: The miru agent has not successfully pinged the server within the last
-      60 seconds (e.g. network issues, device is powered off, etc.)
-    - Archived: The device has been archived. The agent's session has been revoked
-      and the device no longer participates in workspace operations. See
-      `archived_at` for when this occurred.
+    A device is `online` if its agent pinged Miru in the last 60 seconds.
     """
 
     updated_at: datetime
@@ -114,8 +86,7 @@ class Device(BaseModel):
     archived_by: Optional[Principal] = None
     """The principal who archived the device.
 
-    Null if `archived_by_id` is null. Expand using `expand=archived_by` in the query
-    string.
+    Expand using `expand=archived_by` in the query string.
     """
 
     created_by: Optional[Principal] = None
@@ -131,7 +102,7 @@ class Device(BaseModel):
     """The current release for the device."""
 
     group: Optional["Group"] = None
-    """The group this device belongs to. Null if the device is unassigned."""
+    """The group this device belongs to."""
 
 
 from .group import Group

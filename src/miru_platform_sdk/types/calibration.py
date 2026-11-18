@@ -36,16 +36,8 @@ class Calibration(BaseModel):
 
     format: Literal["json", "yaml", "jsonc", "xml", "csv", "text"]
     """
-    The serialization format of stored content, such as a config instance or a
-    calibration. A config instance is written to the device filesystem in this
-    format.
-
-    - `json`: standard JSON.
-    - `yaml`: YAML 1.2.
-    - `jsonc`: JSON with comments (JSON plus `//` and `/* */` comment syntax).
-    - `xml`: XML.
-    - `csv`: comma-separated values (RFC 4180).
-    - `text`: plain, unstructured text with no specific format.
+    Serialization format of stored content, such as a config instance or
+    calibration.
     """
 
     object: Literal["calibration"]
@@ -55,17 +47,13 @@ class Calibration(BaseModel):
     """ID the agent gave the report this calibration came from."""
 
     reported_at: datetime
-    """Timestamp of when the calibration was reported to the agent on the device.
-
-    The agent may upload it much later, for example after an outage, so this can be
-    well before `created_at`.
+    """
+    Timestamp of when the calibration was reported to the agent, which can be well
+    before `created_at`.
     """
 
     serial_number: Optional[str] = None
-    """
-    Serial number of the physical unit that was calibrated, not of the device, such
-    as `SN-1234`, or null if none was reported. Free text, at most 255 characters.
-    """
+    """Serial number of the physical unit that was calibrated, such as `SN-1234`."""
 
     content: Optional[InstanceContent] = None
     """The calibration's content, at most 1 MiB.

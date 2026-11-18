@@ -80,8 +80,7 @@ class ReleasesResource(SyncAPIResource):
 
           description: A free-form description of the release.
 
-          git_commit_ref: A reference to a git commit. At least one of `id` or `sha` must be provided.
-              When both are provided, `id` takes precedence and `sha` is ignored.
+          git_commit_ref: A reference to a git commit by `id` or `sha`. `id` wins when both are set.
 
           extra_headers: Send extra headers
 
@@ -175,9 +174,7 @@ class ReleasesResource(SyncAPIResource):
         Args:
           id: The release IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              releases, `false` returns only non-archived releases, and `true` returns only
-              archived releases.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each release in the list.
 
@@ -385,8 +382,7 @@ class AsyncReleasesResource(AsyncAPIResource):
 
           description: A free-form description of the release.
 
-          git_commit_ref: A reference to a git commit. At least one of `id` or `sha` must be provided.
-              When both are provided, `id` takes precedence and `sha` is ignored.
+          git_commit_ref: A reference to a git commit by `id` or `sha`. `id` wins when both are set.
 
           extra_headers: Send extra headers
 
@@ -480,9 +476,7 @@ class AsyncReleasesResource(AsyncAPIResource):
         Args:
           id: The release IDs to filter by.
 
-          archived: Filter by archived state. `any` (default) returns archived and non-archived
-              releases, `false` returns only non-archived releases, and `true` returns only
-              archived releases.
+          archived: Filter by archived state.
 
           expand: Fields to expand on each release in the list.
 

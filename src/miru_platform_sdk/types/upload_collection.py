@@ -15,17 +15,10 @@ class UploadCollection(BaseModel):
     """ID of the upload collection."""
 
     archived_at: Optional[datetime] = None
-    """Timestamp of when the upload collection was archived.
-
-    Null if the upload collection is not archived.
-    """
+    """Timestamp of when the upload collection was archived."""
 
     archived_by_id: Optional[str] = None
-    """ID of the principal who archived the upload collection.
-
-    Null if the upload collection is not archived or was archived before this field
-    was recorded.
-    """
+    """ID of the principal who archived the upload collection."""
 
     created_at: datetime
     """Timestamp of when the upload collection was created."""
@@ -48,8 +41,7 @@ class UploadCollection(BaseModel):
     archived_by: Optional[Principal] = None
     """The principal who archived the upload collection.
 
-    Null if `archived_by_id` is null. Expand using `expand=archived_by` in the query
-    string.
+    Expand using `expand=archived_by` in the query string.
     """
 
     created_by: Optional[Principal] = None

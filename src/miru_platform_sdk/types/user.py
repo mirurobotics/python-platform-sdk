@@ -12,11 +12,7 @@ __all__ = ["User"]
 
 class User(BaseModel):
     id: str
-    """ID of the user.
-
-    Attribution fields such as `created_by_id` can also hold an API key's or a
-    device's principal ID, which doesn't resolve to a user.
-    """
+    """ID of the user."""
 
     avatar_url: Optional[str] = None
     """The URL of the user's avatar image."""

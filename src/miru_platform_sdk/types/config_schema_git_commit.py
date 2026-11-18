@@ -23,10 +23,9 @@ class ConfigSchemaGitCommit(BaseModel):
     """ID of the principal who created the config schema git commit."""
 
     file_paths: List[str]
-    """The file paths of the config schema files relative to the git repository root.
+    """Paths of the config schema files, relative to the git repository root.
 
-    JSON Schema only supports a single file for a schema. CUE supports multiple
-    files via [packages](https://cuelang.org/docs/references/spec/#packages).
+    JSON Schema takes one file; CUE can take several.
     """
 
     git_commit_id: str

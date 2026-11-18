@@ -15,11 +15,7 @@ class ReleaseListParams(TypedDict, total=False):
     """The release IDs to filter by."""
 
     archived: Literal["false", "true", "any"]
-    """Filter by archived state.
-
-    `any` (default) returns archived and non-archived releases, `false` returns only
-    non-archived releases, and `true` returns only archived releases.
-    """
+    """Filter by archived state."""
 
     expand: List[Literal["total_count", "config_schemas", "created_by", "archived_by"]]
     """Fields to expand on each release in the list."""

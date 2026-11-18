@@ -15,11 +15,7 @@ class APIKeyListParams(TypedDict, total=False):
     """The API key IDs to filter by."""
 
     deleted: Literal["false", "true", "any"]
-    """Filter by deleted state.
-
-    `any` (default) returns deleted and active API keys, `false` returns only active
-    API keys, and `true` returns only deleted API keys.
-    """
+    """Filter by deleted state."""
 
     expand: List[Literal["total_count"]]
     """Fields to expand on each API key in the list."""

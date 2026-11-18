@@ -15,17 +15,10 @@ class ConfigType(BaseModel):
     """ID of the config type."""
 
     archived_at: Optional[datetime] = None
-    """Timestamp of when the config type was archived.
-
-    Null if the config type is not archived.
-    """
+    """Timestamp of when the config type was archived."""
 
     archived_by_id: Optional[str] = None
-    """ID of the principal who archived the config type.
-
-    Null if the config type is not archived or was archived before this field was
-    recorded.
-    """
+    """ID of the principal who archived the config type."""
 
     created_at: datetime
     """Timestamp of when the config type was created."""
@@ -48,8 +41,7 @@ class ConfigType(BaseModel):
     archived_by: Optional[Principal] = None
     """The principal who archived the config type.
 
-    Null if `archived_by_id` is null. Expand using `expand=archived_by` in the query
-    string.
+    Expand using `expand=archived_by` in the query string.
     """
 
     created_by: Optional[Principal] = None

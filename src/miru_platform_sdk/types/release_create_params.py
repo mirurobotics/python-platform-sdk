@@ -25,8 +25,4 @@ class ReleaseCreateParams(TypedDict, total=False):
     """A free-form description of the release."""
 
     git_commit_ref: GitCommitRefParam
-    """A reference to a git commit.
-
-    At least one of `id` or `sha` must be provided. When both are provided, `id`
-    takes precedence and `sha` is ignored.
-    """
+    """A reference to a git commit by `id` or `sha`. `id` wins when both are set."""

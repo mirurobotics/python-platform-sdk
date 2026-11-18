@@ -29,7 +29,7 @@ class Group(BaseModel):
     """The object type, which is always `group`."""
 
     parent_id: Optional[str] = None
-    """ID of the parent group. Null for top-level groups."""
+    """ID of the parent group."""
 
     updated_at: datetime
     """Timestamp of when the group was last updated."""
@@ -41,7 +41,4 @@ class Group(BaseModel):
     """
 
     parent: Optional["Group"] = None
-    """The parent group.
-
-    Null for top-level groups. Expand using `expand=parent` in the query string.
-    """
+    """The parent group. Expand using `expand=parent` in the query string."""

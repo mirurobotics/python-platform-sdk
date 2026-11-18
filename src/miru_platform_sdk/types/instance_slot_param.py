@@ -9,17 +9,15 @@ __all__ = ["InstanceSlotParam"]
 
 class InstanceSlotParam(TypedDict, total=False):
     filepath: Required[str]
-    """The absolute file system path where instances bound to this slot are written.
+    """Absolute path where instances bound to this slot are written.
 
-    Must be unique within the schema, and unique across every config schema in a
-    release.
+    Unique across every config schema in a release.
     """
 
     key: Required[str]
     """An immutable, code-friendly identifier for this slot, unique within the schema.
 
-    Lowercase alphanumerics, underscores, and hyphens; must start with an
-    alphanumeric; at most 128 characters.
+    At most 128 characters.
     """
 
     name: Required[str]
@@ -28,8 +26,7 @@ class InstanceSlotParam(TypedDict, total=False):
     required: Required[bool]
     """
     Whether every deployment of a release containing this schema must include an
-    instance for this slot. A deployment includes at most one config instance per
-    slot.
+    instance for this slot.
     """
 
     description: str

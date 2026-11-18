@@ -39,11 +39,7 @@ class ConfigInstance(BaseModel):
     """The object type, which is always `config_instance`."""
 
     slot_key: str
-    """The key of the config schema slot this instance is bound to.
-
-    Must match the `key` of one of the slots declared by this instance's config
-    schema.
-    """
+    """Key of the config schema slot this instance is bound to."""
 
     config_schema: Optional[ConfigSchema] = None
     """Expand the config schema using `expand=config_schema` in the query string."""
@@ -52,9 +48,9 @@ class ConfigInstance(BaseModel):
     """Expand the config type using `expand=config_type` in the query string."""
 
     content: Optional[InstanceContent] = None
-    """The configuration values associated with the config instance.
+    """The configuration values of the config instance.
 
-    Expand the content using `expand=content` in the query string.
+    Expand using `expand=content` in the query string.
     """
 
     created_by: Optional[Principal] = None

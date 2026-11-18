@@ -74,8 +74,8 @@ class DeploymentsResource(SyncAPIResource):
         Stage or deploy a new deployment.
 
         Args:
-          config_instance_ids: The IDs of the config instances to deploy. A deployment must include config
-              instances according to the config schemas slots defined in the release.
+          config_instance_ids: IDs of the config instances to deploy, matching the slots of the release's
+              config schemas.
 
           description: The description of the deployment.
 
@@ -83,24 +83,13 @@ class DeploymentsResource(SyncAPIResource):
 
           release_id: The release ID which this deployment adheres to.
 
-          target_status: Desired state of the deployment.
-
-              `staged` means the deployment is ready for deployment. Deployments can only be
-              staged if their release is not the device's current release.
-
-              `deployed` means the deployment should be deployed to the device. Deployments
-              can only be deployed if their release is the device's current release.
+          target_status: Desired state of the deployment: `staged`, or `deployed` if its release is the
+              device's current release.
 
           expand: Fields to expand on the deployment resource.
 
-          parent_id:
-              Parent deployment ID used as an optimistic-concurrency token. Tristate:
-
-              - omitted: server fills with the device's current `target_deployment_id`; no
-                concurrency check.
-              - null: caller asserts the device has no current target; 409 if it does.
-              - value: caller asserts the device's current target equals this ID; 409 if it
-                does not match.
+          parent_id: Expected current target deployment ID; a mismatch returns 409. Omit to skip the
+              check; `null` asserts none.
 
           extra_headers: Send extra headers
 
@@ -425,8 +414,8 @@ class AsyncDeploymentsResource(AsyncAPIResource):
         Stage or deploy a new deployment.
 
         Args:
-          config_instance_ids: The IDs of the config instances to deploy. A deployment must include config
-              instances according to the config schemas slots defined in the release.
+          config_instance_ids: IDs of the config instances to deploy, matching the slots of the release's
+              config schemas.
 
           description: The description of the deployment.
 
@@ -434,24 +423,13 @@ class AsyncDeploymentsResource(AsyncAPIResource):
 
           release_id: The release ID which this deployment adheres to.
 
-          target_status: Desired state of the deployment.
-
-              `staged` means the deployment is ready for deployment. Deployments can only be
-              staged if their release is not the device's current release.
-
-              `deployed` means the deployment should be deployed to the device. Deployments
-              can only be deployed if their release is the device's current release.
+          target_status: Desired state of the deployment: `staged`, or `deployed` if its release is the
+              device's current release.
 
           expand: Fields to expand on the deployment resource.
 
-          parent_id:
-              Parent deployment ID used as an optimistic-concurrency token. Tristate:
-
-              - omitted: server fills with the device's current `target_deployment_id`; no
-                concurrency check.
-              - null: caller asserts the device has no current target; 409 if it does.
-              - value: caller asserts the device's current target equals this ID; 409 if it
-                does not match.
+          parent_id: Expected current target deployment ID; a mismatch returns 409. Omit to skip the
+              check; `null` asserts none.
 
           extra_headers: Send extra headers
 

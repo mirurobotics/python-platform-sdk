@@ -8,10 +8,7 @@ __all__ = ["GitCommitRefParam"]
 
 
 class GitCommitRefParam(TypedDict, total=False):
-    """A reference to a git commit.
-
-    At least one of `id` or `sha` must be provided. When both are provided, `id` takes precedence and `sha` is ignored.
-    """
+    """A reference to a git commit by `id` or `sha`. `id` wins when both are set."""
 
     id: str
     """ID of the git commit. Takes precedence over `sha` when both are provided."""

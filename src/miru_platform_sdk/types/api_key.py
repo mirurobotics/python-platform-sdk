@@ -11,11 +11,7 @@ __all__ = ["APIKey"]
 
 class APIKey(BaseModel):
     id: str
-    """ID of the API key.
-
-    Attribution fields such as `created_by_id` on other resources hold this ID when
-    the API key performed the action.
-    """
+    """ID of the API key, also used in attribution fields such as `created_by_id`."""
 
     created_at: datetime
     """Timestamp of when the API key was created."""
@@ -26,18 +22,14 @@ class APIKey(BaseModel):
     deleted_at: Optional[datetime] = None
     """Timestamp of when the API key was deleted.
 
-    Null if the API key is active. A deleted API key can no longer authenticate
-    requests.
+    A deleted API key can't authenticate.
     """
 
     description: Optional[str] = None
     """A free-form description of the API key."""
 
     last_used_at: Optional[datetime] = None
-    """Timestamp of when the API key last successfully authenticated a request.
-
-    Null if the API key has never been used.
-    """
+    """Timestamp of when the API key last successfully authenticated a request."""
 
     name: str
     """Name of the API key."""

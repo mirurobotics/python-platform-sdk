@@ -102,8 +102,7 @@ class FileRulesResource(SyncAPIResource):
         Args:
           id: The file rule IDs to filter by.
 
-          bucket: The upload bucket names to filter by. A retention-only file rule, which has no
-              `upload` block, never matches this filter.
+          bucket: Upload bucket names to filter by.
 
           expand: Fields to expand on each file rule in the list.
 
@@ -115,11 +114,9 @@ class FileRulesResource(SyncAPIResource):
 
           order_by: Sort order for the file rule results.
 
-          upload_collection_id: The upload collection IDs to filter by. A retention-only file rule, which has no
-              `upload` block, never matches this filter.
+          upload_collection_id: Upload collection IDs to filter by.
 
-          upload_collection_slug: The upload collection slugs to filter by. A retention-only file rule, which has
-              no `upload` block, never matches this filter.
+          upload_collection_slug: Upload collection slugs to filter by.
 
           extra_headers: Send extra headers
 
@@ -231,8 +228,7 @@ class AsyncFileRulesResource(AsyncAPIResource):
         Args:
           id: The file rule IDs to filter by.
 
-          bucket: The upload bucket names to filter by. A retention-only file rule, which has no
-              `upload` block, never matches this filter.
+          bucket: Upload bucket names to filter by.
 
           expand: Fields to expand on each file rule in the list.
 
@@ -244,11 +240,9 @@ class AsyncFileRulesResource(AsyncAPIResource):
 
           order_by: Sort order for the file rule results.
 
-          upload_collection_id: The upload collection IDs to filter by. A retention-only file rule, which has no
-              `upload` block, never matches this filter.
+          upload_collection_id: Upload collection IDs to filter by.
 
-          upload_collection_slug: The upload collection slugs to filter by. A retention-only file rule, which has
-              no `upload` block, never matches this filter.
+          upload_collection_slug: Upload collection slugs to filter by.
 
           extra_headers: Send extra headers
 
