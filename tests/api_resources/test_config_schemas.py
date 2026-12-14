@@ -63,7 +63,7 @@ class TestConfigSchemas:
             instance_format="json",
             instance_slots=[
                 {
-                    "filepath": "/var/local/forge/configuration/robot_drivers/controller_2/topic_list.yaml",
+                    "filepath": "/var/local/robot/configuration/robot_drivers/controller_2/topic_list.yaml",
                     "key": "controller_2",
                     "name": "Controller 2",
                     "required": True,
@@ -256,7 +256,7 @@ class TestAsyncConfigSchemas:
             instance_format="json",
             instance_slots=[
                 {
-                    "filepath": "/var/local/forge/configuration/robot_drivers/controller_2/topic_list.yaml",
+                    "filepath": "/var/local/robot/configuration/robot_drivers/controller_2/topic_list.yaml",
                     "key": "controller_2",
                     "name": "Controller 2",
                     "required": True,
