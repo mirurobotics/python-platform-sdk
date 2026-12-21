@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.16.0](https://github.com/mirurobotics/python-platform-sdk/compare/v0.15.0...v0.16.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **configs:** match schema outline nodes to core outline fields ([#548](https://github.com/mirurobotics/python-platform-sdk/issues/548))
+
+### Features
+
+* **configs:** match schema outline nodes to core outline fields ([#548](https://github.com/mirurobotics/python-platform-sdk/issues/548)) ([003ebbc](https://github.com/mirurobotics/python-platform-sdk/commit/003ebbc278851a3c0f21489af61802755a2083ea))
+* **lint:** cap every description at 120 characters ([#525](https://github.com/mirurobotics/python-platform-sdk/issues/525)) ([72f603d](https://github.com/mirurobotics/python-platform-sdk/commit/72f603d3433b8ccb18421703cb124590111d0ae0))
+
+
+### Bug Fixes
+
+* **ci:** run the PyPI publish job in the protected pypi environment ([#6](https://github.com/mirurobotics/python-platform-sdk/issues/6)) ([c0c51c6](https://github.com/mirurobotics/python-platform-sdk/commit/c0c51c60be29ea3e22c73b0ed7087c1052b3df80))
+
+
+### Documentation
+
+* **configs:** use a neutral config schema filepath example ([#569](https://github.com/mirurobotics/python-platform-sdk/issues/569)) ([5172dca](https://github.com/mirurobotics/python-platform-sdk/commit/5172dca090087eb480b3b32cc5b9d6af9c0e6820))
+
 ## [0.15.0](https://github.com/mirurobotics/python-platform-sdk/compare/v0.14.1...v0.15.0) (2026-11-17)
 
 
